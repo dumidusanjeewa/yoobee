@@ -1,0 +1,79 @@
+
+# Simple Book Management System
+
+books = []
+
+
+def add_book(title, author):
+    for book in books:
+        if book["title"].lower() == title.lower():
+            print("Book already exists.")
+            return
+
+    book = {"title": title, "author": author}
+    books.append(book)
+    print("Book added successfully.")
+
+
+def remove_book(title):
+    for book in books:
+        if book["title"].lower() == title.lower():
+            books.remove(book)
+            print("Book removed successfully.")
+            return
+
+    print("Book not found.")
+
+
+def search_book(title):
+    for book in books:
+        if book["title"].lower() == title.lower():
+            print("Book found:", book["title"], "by", book["author"])
+            return
+
+    print("Book not found.")
+
+
+# Main program
+print("Book Management System")
+print("Commands: ADD, REMOVE, SEARCH")
+print("Type EXIT to stop.")
+
+while True:
+    command = input("\nEnter command: ").strip()
+
+    if command.upper() == "EXIT":
+        print("Goodbye!")
+        break
+
+    parts = command.split(" ", 1)
+
+    if len(parts) != 2:
+        print("Invalid input. Please use ADD, REMOVE, or SEARCH.")
+        continue
+
+    action = parts[0].upper()
+    details = parts[1]
+
+    if action == "ADD":
+        book_details = details.split(",", 1)
+
+        if len(book_details) == 2:
+            title = book_details[0].strip()
+            author = book_details[1].strip()
+
+            if title != "" and author != "":
+                add_book(title, author)
+            else:
+                print("Please enter both title and author.")
+        else:
+            print("Please enter title and author.")
+
+    elif action == "REMOVE":
+        remove_book(details.strip())
+
+    elif action == "SEARCH":
+        search_book(details.strip())
+
+    else:
+        print("Invalid input. Please use ADD, REMOVE, or SEARCH.")
